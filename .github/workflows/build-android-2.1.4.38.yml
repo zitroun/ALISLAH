@@ -1,3 +1,4 @@
+
 name: Build ALISLAH 2.1.4.38 Core APK (protected signing)
 
 on:
@@ -114,7 +115,7 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t ZIP_FILES < <(
-            find . -maxdepth 5 -type f -name 'ALISLAH-Android-v2-source-2.1.4.38.zip' -print | sort
+            find . -maxdepth 5 -type f -name 'ALISLAH-Android-v2-source-2.1.4.38*.zip' -print | sort
           )
           if [ "${#ZIP_FILES[@]}" -ne 1 ]; then
             echo "::error::Expected exactly one ALISLAH 2.1.4.38 source archive, found ${#ZIP_FILES[@]}"
@@ -146,7 +147,7 @@ jobs:
           grep -Fq 'bubbleMainColorReset' "$ROOT/app/src/main/assets/index.html"
           grep -Fq 'private fun overlayTitleFor(command: String)' "$ROOT/app/src/main/java/dz/alislah/app/FloatingBubbleService.kt"
           grep -Fq 'Bubble routing regression checks passed' "$ROOT/tests/bubble-routing-regression.test.py"
-          grep -Fq 'ALISLAH_KEYSTORE_BASE64' "$ROOT/.github/workflows/build-android-2.1.4.38.yml"
+          grep -Fq 'ALISLAH_KEYSTORE_BASE64' "$GITHUB_WORKSPACE/.github/workflows/build-android-2.1.4.38.yml"
           ! grep -R -E 'io\.flutter|implementation project\(.flutter.|include_flutter|FlutterEngine|FlutterInjector' "$ROOT/app/src/main" "$ROOT/app/build.gradle" "$ROOT/settings.gradle"
           ! find "$ROOT/app/src/main" -type f \( -name '*.onnx' -o -name '*.tflite' \) | grep -q .
           echo "ALISLAH 2.1.4.38 source preflight passed."
